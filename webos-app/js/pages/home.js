@@ -106,6 +106,38 @@
     return slide.pic ? TV.net.resolveImageUrl(slide.pic) : '';
   }
 
+  /**
+   * A banner poster that fails to load is hidden; a rankings plugin may offer
+   * another picture of the same title (TV.rankings.posterFallback).
+   */
+  function watchHeroImages(heroEl, slide, pic) {
+    var imgs = heroEl.querySelectorAll('.hero-bg-img, .hero-poster');
+    // Both images show the same picture, so each address is handled once; the
+    // plugin may offer a smaller copy first, then another site's poster.
+    var handled = {};
+    var tries = 0;
+    function hideAll() {
+      for (var i = 0; i < imgs.length; i++) imgs[i].style.display = 'none';
+    }
+    function onFail(e) {
+      hideAll();
+      var failed = (e && e.target && e.target.src) || pic;
+      if (handled[failed] || tries >= 2) return;
+      handled[failed] = true;
+      tries++;
+      var plugin = TV.rankings;
+      if (!plugin || typeof plugin.posterFallback !== 'function') return;
+      plugin.posterFallback(slide.title, failed).then(function (alt) {
+        if (!alt || alt === failed || heroSlides[heroIndex] !== slide) return;
+        for (var i = 0; i < imgs.length; i++) {
+          imgs[i].style.display = '';
+          imgs[i].src = alt;
+        }
+      }, function () {});
+    }
+    for (var i = 0; i < imgs.length; i++) imgs[i].onerror = onFail;
+  }
+
   function setHeroSlides(items) {
     if (!mounted || heroSlides.length > 0 || !items || items.length === 0) return;
     heroSlides = items.slice(0, 7);
@@ -118,7 +150,7 @@
   var heroFromRows = false;
 
   function loadHero() {
-    heroFromRows = !TV.rankingsOn();
+    heroFromRows = !TV.rankingsOn() || typeof TV.rankings.fetchFeatured !== 'function';
     if (heroFromRows) return;
     TV.rankings.fetchFeatured().then(function (res) {
       if (res.items && res.items.length) setHeroSlides(res.items);
@@ -245,9 +277,9 @@
     heroEl.innerHTML =
       // Posters are only ~270px wide: a faint stretched copy gives the banner
       // its colour, the sharp copy is shown at (near) native size on the right.
-      (pic ? '<img class="hero-bg-img" src="' + esc(pic) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+      (pic ? '<img class="hero-bg-img" src="' + esc(pic) + '" alt="">' : '') +
       '<div class="hero-scrim"></div>' +
-      (pic ? '<img class="hero-poster" src="' + esc(pic) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+      (pic ? '<img class="hero-poster" src="' + esc(pic) + '" alt="">' : '') +
       '<div class="hero-content">' +
         '<div class="hero-meta-row">' + metaHtml + '</div>' +
         '<h1 class="hero-title">' + esc(slide.title) + '</h1>' +
@@ -257,6 +289,8 @@
         '</div>' +
       '</div>' +
       '<div class="hero-indicators">' + dotsHtml + '</div>';
+
+    watchHeroImages(heroEl, slide, pic);
 
     var dots = heroEl.querySelectorAll('[data-hero-dot]');
     for (var d = 0; d < dots.length; d++) {
@@ -511,7 +545,7 @@
     container.innerHTML =
       '<div class="scroll-viewport">' +
         '<div class="scroll-content">' +
-          '<section id="home-hero" class="hero-banner' + (TV.rankingsOn() ? ' hero-banner--wide' : '') + '" role="button" tabindex="-1" data-focusable="true" data-zone="hero" data-index="0"></section>' +
+          '<section id="home-hero" class="hero-banner' + (TV.rankingsOn() && TV.rankings.wideHero ? ' hero-banner--wide' : '') + '" role="button" tabindex="-1" data-focusable="true" data-zone="hero" data-index="0"></section>' +
           '<div class="home-rows">' + rowsHtml + '</div>' +
         '</div>' +
       '</div>';

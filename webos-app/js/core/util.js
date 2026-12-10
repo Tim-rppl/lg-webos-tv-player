@@ -133,11 +133,30 @@
         };
         el.onerror = function () {
           el.style.display = 'none';
+          tryFallback(el, url);
           finish();
         };
         el.src = url;
       })(img, src);
     }
+  }
+
+  /**
+   * A rankings plugin may know another picture for a poster that failed
+   * (TV.rankings.posterFallback(title, url) -> Promise<url or ''>): it is
+   * queued like any other image. Tried once per image.
+   */
+  function tryFallback(el, url) {
+    var plugin = global.TV && global.TV.rankings;
+    if (!plugin || typeof plugin.posterFallback !== 'function' || el.getAttribute('data-fb')) return;
+    el.setAttribute('data-fb', '1');
+    plugin.posterFallback(el.getAttribute('alt') || '', url).then(function (alt) {
+      if (!alt || alt === url || !isAttached(el)) return;
+      el.style.display = '';
+      el.setAttribute('data-src', alt);
+      imgHigh.push(el);
+      pumpImageQueue();
+    }, function () {});
   }
 
   function ensureImgObserver() {

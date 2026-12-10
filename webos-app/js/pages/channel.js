@@ -97,7 +97,10 @@
     if (genres.length > 1) {
       extra.push({ label: '类型', options: chipOptions(genres), value: genre, set: function (val) { genre = val; } });
     }
-    extra.push({ label: '年份', options: chipOptions(TV.rankings.YEARS), value: year, set: function (val) { year = val; } });
+    var years = TV.rankings.YEARS || [];
+    if (years.length > 1) {
+      extra.push({ label: '年份', options: chipOptions(years), value: year, set: function (val) { year = val; } });
+    }
     extra.forEach(function (f, i) {
       rows.push({
         zone: 'filter-' + (i + 1),
