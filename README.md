@@ -206,17 +206,22 @@ ares-package live-app
 
 ### 7. 开发者模式续期
 
-LG 的开发者模式每次有效期约 **50 小时**，过期后自己装的应用会被电视自动删除。续期方法任选一个：
+开发者模式打开后有一个倒计时，现在的 Developer Mode 应用里显示约 **999 小时**（约 41 天；早期版本只有 50 小时，网上不少老教程还这么写）。倒计时到 0，自己装的应用会被电视自动删除。注意：
+
+- 倒计时从打开开发者模式起一直在走，**电视关机也照样计时**。
+- 偶尔会提前失效，例如电视在没联网时反复重启，或者同一个 LG 账号在另一台电视上打开了开发者模式。
+
+续期会把倒计时重新拉满，方法任选一个：
 
 - **手动**：打开电视上的 Developer Mode 应用，点 **Extend** 延长。
-- **自动**（推荐）：用仓库里的脚本每天自动续期。先保存续期令牌（只做一次，令牌不要提交到任何仓库）：
+- **自动**（推荐，省得忘）：用仓库里的脚本定时续期，每周一次就足够。先保存续期令牌（只做一次，令牌不要提交到任何仓库）：
 
 ```bash
 mkdir -p ~/.config/webos-devmode && ares-novacom --device tv --run "cat /var/luna/preferences/devmode_enabled" > ~/.config/webos-devmode/token && chmod 600 ~/.config/webos-devmode/token
 ```
 
-  - macOS / Linux：`crontab -e`，加一行 `0 9 * * * /你的路径/lg-webos-tv-player/tools/renew-devmode.sh`（每天 9 点续期）。
-  - Windows：把令牌存到 `%USERPROFILE%\.config\webos-devmode\token`，在「任务计划程序」里新建每天运行的任务：程序填 `powershell.exe`，参数填 `-ExecutionPolicy Bypass -File "C:\你的路径\tools\renew-devmode.ps1"`。
+  - macOS / Linux：`crontab -e`，加一行 `0 9 * * 1 /你的路径/lg-webos-tv-player/tools/renew-devmode.sh`（每周一 9 点续期）。
+  - Windows：把令牌存到 `%USERPROFILE%\.config\webos-devmode\token`，在「任务计划程序」里新建每周运行一次的任务：程序填 `powershell.exe`，参数填 `-ExecutionPolicy Bypass -File "C:\你的路径\tools\renew-devmode.ps1"`。
 
 万一过期被删，重新打开开发者模式、再装一次 `.ipk` 即可。影视应用的观看历史可以提前在「设置 → 缓存与备份 → 导出配置」里备份。
 

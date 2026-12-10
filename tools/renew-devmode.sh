@@ -7,8 +7,9 @@
 #   ares-novacom --device tv --run "cat /var/luna/preferences/devmode_enabled" > ~/.config/webos-devmode/token
 #   chmod 600 ~/.config/webos-devmode/token
 #
-# Cron example (runs daily at 09:00):
-#   0 9 * * * /path/to/tools/renew-devmode.sh
+# The session lasts about 999 hours (older Developer Mode versions: 50), so
+# weekly is plenty. Cron example (Mondays at 09:00):
+#   0 9 * * 1 /path/to/tools/renew-devmode.sh
 
 set -euo pipefail
 
