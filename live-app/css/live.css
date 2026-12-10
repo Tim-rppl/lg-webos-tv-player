@@ -1,0 +1,317 @@
+/* webOS直播: base styles (shared look with webOS影视) + live screen */
+:root {
+  --tv-bg: #0F1014;
+  --tv-surface: #1C1E24;
+  --tv-surface-elevated: #262932;
+  --tv-overlay: rgba(15, 16, 20, 0.92);
+  --tv-text-primary: #FFFFFF;
+  --tv-text-secondary: #A8ABB3;
+  --tv-text-muted: #6B6F78;
+  --tv-accent: #00C060;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  margin: 0;
+  padding: 0;
+  background-color: #0F1014;
+  color: var(--tv-text-primary);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.preview-mode {
+  width: 100vw;
+  height: 100vh;
+  background-color: #07080A;
+}
+body.preview-mode #tv-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#tv-viewport {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.tv-canvas {
+  width: 1920px;
+  height: 1080px;
+  background-color: var(--tv-bg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.player-video {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  object-fit: contain;
+}
+
+.player-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  padding: 20px 36px;
+  border-radius: 12px;
+  background-color: rgba(15, 16, 20, 0.92);
+  font-size: 28px;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: center;
+}
+.toast-banner {
+  position: absolute;
+  top: 116px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  padding: 16px 32px;
+  border-radius: 10px;
+  background-color: rgba(15, 16, 20, 0.94);
+  border: 1px solid rgba(0, 192, 96, 0.6);
+  font-size: 24px;
+  color: #FFFFFF;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==================== LIVE TV ==================== */
+
+.live-root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.live-brand {
+  position: absolute;
+  top: 48px;
+  left: 80px;
+  z-index: 37;
+  padding: 10px 22px;
+  border-radius: 10px;
+  background-color: rgba(15, 16, 20, 0.82);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.live-banner {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 64px;
+  z-index: 33;
+  padding: 28px 36px;
+  border-radius: 16px;
+  background-color: rgba(15, 16, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+}
+
+.live-banner-num {
+  min-width: 120px;
+  margin-right: 32px;
+  font-size: 72px;
+  font-weight: 700;
+  color: #00C060;
+  text-align: center;
+}
+
+.live-banner-name {
+  font-size: 40px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.live-banner-sub {
+  margin-left: 16px;
+  font-size: 28px;
+  font-weight: 500;
+  color: #A8ABB3;
+}
+
+
+
+.live-num {
+  position: absolute;
+  top: 48px;
+  right: 80px;
+  z-index: 35;
+  min-width: 160px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  background-color: rgba(15, 16, 20, 0.9);
+  font-size: 72px;
+  font-weight: 700;
+  color: #00C060;
+  text-align: center;
+}
+
+.live-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 36;
+  width: 820px;
+  padding: 140px 0 40px 80px;
+  background-color: rgba(15, 16, 20, 0.95);
+  display: flex;
+}
+
+.live-groups {
+  width: 168px;
+  flex-shrink: 0;
+  margin-right: 24px;
+}
+
+.live-group {
+  height: 68px;
+  padding: 0 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28px;
+  color: #A8ABB3;
+}
+
+.live-group + .live-group {
+  margin-top: 10px;
+}
+
+.live-group.is-active {
+  color: #FFFFFF;
+  font-weight: 700;
+  background-color: #262932;
+}
+
+.live-group.is-focused {
+  background-color: #FFFFFF;
+  color: #0F1014;
+}
+
+.live-group-count {
+  font-size: 20px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.live-list {
+  flex: 1;
+  padding-right: 40px;
+  position: relative;
+}
+
+.live-row {
+  height: 68px;
+  margin-bottom: 8px;
+  padding: 0 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.live-row-num {
+  width: 64px;
+  flex-shrink: 0;
+  font-size: 24px;
+  color: #6B6F78;
+}
+
+.live-row-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-row-sub {
+  margin-left: 12px;
+  font-size: 22px;
+  color: #A8ABB3;
+  flex-shrink: 0;
+}
+
+.live-row-lines {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 20px;
+  color: #6B6F78;
+  flex-shrink: 0;
+}
+
+.live-row.is-current .live-row-name {
+  color: #00C060;
+}
+
+.live-row.is-dead {
+  opacity: 0.4;
+}
+
+.live-row.is-focused {
+  background-color: #FFFFFF;
+  color: #0F1014;
+  opacity: 1;
+}
+
+.live-row.is-focused .live-row-num,
+.live-row.is-focused .live-row-sub,
+.live-row.is-focused .live-row-lines {
+  color: #4A4E57;
+}
+
+.live-row.is-focused.is-current .live-row-name {
+  color: #00A050;
+}
+
+.live-list-pos {
+  position: absolute;
+  right: 40px;
+  bottom: -32px;
+  font-size: 20px;
+  color: #6B6F78;
+}
+
+.live-empty {
+  padding: 24px 20px;
+  font-size: 26px;
+  color: #6B6F78;
+}

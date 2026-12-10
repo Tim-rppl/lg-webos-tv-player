@@ -1,0 +1,5 @@
+# Files taken from webos-app/ when the package is built (tools/build-ipk.sh),
+# so both apps run the same key handling and the same hls.js.
+vendor/hls.light.min.js
+vendor/hls.js-LICENSE.txt
+js/core/keys.js
