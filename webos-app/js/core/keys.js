@@ -153,9 +153,23 @@
     }
   }
 
+  /**
+   * Opening the app again while it runs in the background (HOME, then its
+   * icon): webOS brings it back by itself, since appinfo.json does not set
+   * handlesRelaunch. Should a webOSRelaunch event still arrive, the app asks
+   * to be shown, as LG documents; without that it would stay hidden.
+   */
+  function bringToFront() {
+    var sys = global.webOSSystem || global.PalmSystem;
+    try {
+      if (sys && typeof sys.activate === 'function') sys.activate();
+    } catch (e) {}
+  }
+
   function init() {
     global.addEventListener('keydown', onKeyDown, true);
     global.addEventListener('keyup', onKeyUp, true);
+    document.addEventListener('webOSRelaunch', bringToFront, true);
   }
 
   function addListener(fn) {

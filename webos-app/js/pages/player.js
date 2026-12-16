@@ -1024,7 +1024,7 @@
     }
 
     document.addEventListener('visibilitychange', onVisibilityChange);
-    global.addEventListener('webOSRelaunch', onVisibilityChange);
+    document.addEventListener('webOSRelaunch', onVisibilityChange);
 
     saveTimer = setInterval(saveProgressNow, 10000);
     screenSaverTimer = setInterval(preventScreenSaver, 60000);
@@ -1039,7 +1039,7 @@
     mounted = false;
     clearTimers();
     document.removeEventListener('visibilitychange', onVisibilityChange);
-    global.removeEventListener('webOSRelaunch', onVisibilityChange);
+    document.removeEventListener('webOSRelaunch', onVisibilityChange);
     destroyHls();
     currentUrl = '';
     if (videoEl) {
